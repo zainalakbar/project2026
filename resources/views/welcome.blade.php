@@ -43,20 +43,17 @@
         @endif
 
         <div class="space-y-3">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Select Your Table</p>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Start Ordering</p>
             
-            <a href="{{ url('/table/1') }}" class="group block bg-white border border-gray-200 px-4 py-3 rounded-xl hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-between">
+            <a href="{{ url('/table/1') }}" class="group block bg-white border border-gray-200 px-4 py-4 rounded-xl hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center text-xs font-bold group-hover:bg-orange-500 group-hover:text-white transition-colors">01</div>
-                    <span class="font-medium text-gray-700 group-hover:text-orange-600">Scan Table 1</span>
-                </div>
-                <svg class="w-5 h-5 text-gray-300 group-hover:text-orange-500 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </a>
-
-            <a href="{{ url('/table/2') }}" class="group block bg-white border border-gray-200 px-4 py-3 rounded-xl hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center text-xs font-bold group-hover:bg-orange-500 group-hover:text-white transition-colors">02</div>
-                    <span class="font-medium text-gray-700 group-hover:text-orange-600">Scan Table 2</span>
+                    <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center text-sm font-bold group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4h2v-4zM6 16H4m12 0v4h2v-4M6 16v4h2v-4M6 16H4v4h2v-4zm0-6h12a2 2 0 012 2v6H4v-6a2 2 0 012-2z"></path></svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-bold text-gray-800 group-hover:text-orange-600">Dine-In Order</span>
+                        <span class="text-xs text-gray-400">Scan Table QR Code</span>
+                    </div>
                 </div>
                 <svg class="w-5 h-5 text-gray-300 group-hover:text-orange-500 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </a>

@@ -24,16 +24,29 @@ class MenuOrderController extends Controller
     public function addToCart(Request $request)
     {
         $menu = \App\Models\Menu::findOrFail($request->menu_id);
+        $variant = $request->input('variant'); // 'hot', 'ice', or null
+        $price = $menu->price;
+
+        if ($variant === 'hot' && $menu->price_hot) {
+            $price = $menu->price_hot;
+        } elseif ($variant === 'ice' && $menu->price_ice) {
+            $price = $menu->price_ice;
+        }
+
+        // Unique Cart ID: menuID_variant (e.g. 5_hot, 5_ice, 5)
+        $cartId = $menu->id . ($variant ? '_' . $variant : '');
         $cart = session()->get('cart', []);
 
-        if(isset($cart[$menu->id])) {
-            $cart[$menu->id]['quantity']++;
+        if(isset($cart[$cartId])) {
+            $cart[$cartId]['quantity']++;
         } else {
-            $cart[$menu->id] = [
-                "name" => $menu->name,
+            $cart[$cartId] = [
+                "menu_id" => $menu->id, // Store real ID
+                "name" => $menu->name . ($variant ? ' (' . ucfirst($variant) . ')' : ''),
                 "quantity" => 1,
-                "price" => $menu->price,
-                "image" => $menu->image
+                "price" => $price,
+                "image" => $menu->image,
+                "variant" => $variant
             ];
         }
 
@@ -83,13 +96,14 @@ class MenuOrderController extends Controller
         foreach($cart as $id => $details) {
             \App\Models\OrderDetail::create([
                 'order_id' => $order->id,
-                'menu_id' => $id,
+                'menu_id' => $details['menu_id'], // Use stored real ID
                 'quantity' => $details['quantity'],
-                'price' => $details['price']
+                'price' => $details['price'],
+                'variant' => $details['variant'] ?? null
             ]);
             
             // Decrease stock
-            $menu = \App\Models\Menu::find($id);
+            $menu = \App\Models\Menu::find($details['menu_id']);
             if($menu) {
                 $menu->decrement('stock', $details['quantity']);
             }

@@ -1,7 +1,5 @@
 @extends('layouts.customer')
 
-@extends('layouts.customer')
-
 @section('content')
 
 <!-- Search & Filter (Visual only for now) -->
@@ -42,17 +40,46 @@
                             <div class="flex-1">
                                 <h3 class="font-bold text-gray-900 group-hover:text-orange-600 transition-colors">{{ $menu->name }}</h3>
                                 <p class="text-xs text-gray-500 line-clamp-2 mb-2 leading-relaxed">{{ $menu->description }}</p>
-                                <div class="flex justify-between items-center">
-                                    <span class="font-bold text-lg text-gray-800">Rp {{ number_format($menu->price) }}</span>
-                                    
-                                    <form action="{{ route('customer.cart.add') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="menu_id" value="{{ $menu->id }}">
-                                        <button class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:scale-110 active:scale-90 transition-all">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                                        </button>
-                                    </form>
-                                </div>
+                                
+                                @if($menu->price_hot || $menu->price_ice)
+                                    <!-- Variant Options -->
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        @if($menu->price_hot)
+                                        <form action="{{ route('customer.cart.add') }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="menu_id" value="{{ $menu->id }}">
+                                            <input type="hidden" name="variant" value="hot">
+                                            <button class="bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded-full text-[10px] font-bold hover:bg-red-500 hover:text-white transition-colors flex items-center gap-1">
+                                                🔥 Hot {{ number_format($menu->price_hot/1000) }}K
+                                            </button>
+                                        </form>
+                                        @endif
+
+                                        @if($menu->price_ice)
+                                        <form action="{{ route('customer.cart.add') }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="menu_id" value="{{ $menu->id }}">
+                                            <input type="hidden" name="variant" value="ice">
+                                            <button class="bg-blue-50 text-blue-600 border border-blue-200 px-3 py-1 rounded-full text-[10px] font-bold hover:bg-blue-500 hover:text-white transition-colors flex items-center gap-1">
+                                                ❄️ Ice {{ number_format($menu->price_ice/1000) }}K
+                                            </button>
+                                        </form>
+                                        @endif
+                                    </div>
+                                @else
+                                    <!-- Regular Item -->
+                                    <div class="flex justify-between items-center mt-2">
+                                        <span class="font-bold text-lg text-gray-800">Rp {{ number_format($menu->price) }}</span>
+                                        <form action="{{ route('customer.cart.add') }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="menu_id" value="{{ $menu->id }}">
+                                            <button class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:scale-110 active:scale-90 transition-all">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                @endif
+                                
                             </div>
                         </div>
                     @endforeach

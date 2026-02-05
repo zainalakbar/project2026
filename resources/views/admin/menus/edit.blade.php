@@ -25,8 +25,22 @@
 
         <div class="grid grid-cols-2 gap-4 mb-4">
             <div>
-                <label class="block text-gray-700 mb-2">Price</label>
-                <input type="number" name="price" class="w-full border p-2 rounded" required value="{{ $menu->price }}">
+                <label class="block text-gray-700 mb-2 font-bold">Regular Price (Food/Snack)</label>
+                <input type="number" name="price" class="w-full border p-2 rounded" value="{{ $menu->price }}">
+            </div>
+
+            <div class="col-span-2 bg-blue-50 p-4 rounded border border-blue-200">
+                <h4 class="font-bold text-blue-800 mb-3">Drink Variants (Optional)</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">HOT Price (Rp)</label>
+                        <input type="number" name="price_hot" class="w-full border p-2 rounded" value="{{ $menu->price_hot ? (int)$menu->price_hot : '' }}" placeholder="e.g. 15000">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">ICE Price (Rp)</label>
+                        <input type="number" name="price_ice" class="w-full border p-2 rounded" value="{{ $menu->price_ice ? (int)$menu->price_ice : '' }}" placeholder="e.g. 17000">
+                    </div>
+                </div>
             </div>
             <div>
                 <label class="block text-gray-700 mb-2">Stock</label>

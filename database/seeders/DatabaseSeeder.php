@@ -23,10 +23,16 @@ class DatabaseSeeder extends Seeder
         \App\Models\Table::create(['table_number' => '5', 'status' => 'empty']);
 
         // 2. Create Categories
-        $coffee = \App\Models\Category::create(['name' => 'Coffee', 'type' => 'food']); // Type doesn't matter much for now
-        $snack = \App\Models\Category::create(['name' => 'Snacks', 'type' => 'food']);
+        $makanan = \App\Models\Category::create(['name' => 'Makanan', 'type' => 'food']);
+        $cemilan = \App\Models\Category::create(['name' => 'Cemilan', 'type' => 'food']);
+        
+        $coffee = \App\Models\Category::create(['name' => 'Coffee', 'type' => 'drink']);
+        $tea = \App\Models\Category::create(['name' => 'Tea', 'type' => 'drink']);
+        $fresh = \App\Models\Category::create(['name' => 'Fresh Drink', 'type' => 'drink']);
 
         // 3. Create Dummy Menu Items
+        
+        // Coffee Items
         \App\Models\Menu::create([
             'category_id' => $coffee->id,
             'name' => 'Americano',
@@ -45,8 +51,9 @@ class DatabaseSeeder extends Seeder
             'image' => null
         ]);
 
+        // Cemilan Item
         \App\Models\Menu::create([
-            'category_id' => $snack->id,
+            'category_id' => $cemilan->id,
             'name' => 'French Fries',
             'price' => 15000,
             'stock' => 50,

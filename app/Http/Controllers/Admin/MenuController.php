@@ -26,7 +26,9 @@ class MenuController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'price' => 'required|numeric',
+            'price' => 'nullable|numeric',
+            'price_hot' => 'nullable|numeric',
+            'price_ice' => 'nullable|numeric',
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image',
             'stock' => 'required|integer',
@@ -56,7 +58,9 @@ class MenuController extends Controller
         
         $request->validate([
             'name' => 'required',
-            'price' => 'required|numeric',
+            'price' => 'nullable|numeric',
+            'price_hot' => 'nullable|numeric',
+            'price_ice' => 'nullable|numeric',
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image',
             'stock' => 'required|integer',
