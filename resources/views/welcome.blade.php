@@ -3,67 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Cafe App</title>
-    
-    <!-- Vite Assets -->
+    <title>Cafe App</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
     <style>
         body { font-family: 'Poppins', sans-serif; }
-        .bg-pattern {
-            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
-            background-size: 24px 24px;
-        }
+        .font-display { font-family: 'Poppins', serif; } /* Fallback to Poppins for now unless Serif specified */
     </style>
 </head>
-<body class="bg-gradient-to-br from-orange-400 to-red-500 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+<body class="bg-[#F9F5F0] overflow-hidden">
 
-    <!-- Decorative Circles -->
-    <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate__animated animate__pulse animate__infinite animate__slower"></div>
-    <div class="absolute bottom-0 right-0 w-80 h-80 bg-yellow-300 opacity-20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 animate__animated animate__pulse animate__infinite animate__slower" style="animation-delay: 1s;"></div>
-
-    <div class="bg-pattern absolute inset-0 opacity-30 pointer-events-none"></div>
-
-    <div class="bg-white/95 backdrop-blur-xl p-8 rounded-3xl shadow-2xl text-center max-w-sm w-full relative z-10 animate__animated animate__zoomIn">
+    <!-- Main Container -->
+    <div class="relative h-screen flex flex-col items-center justify-center p-6">
         
-        <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
-            <span class="text-4xl">☕</span>
-        </div>
-
-        <h1 class="text-3xl font-bold mb-2 text-gray-900 tracking-tight">Cafe App</h1>
-        <p class="text-gray-500 mb-8 text-sm leading-relaxed">Experience a seamless ordering process. Scan your code to get started!</p>
-
-        @if(session('error'))
-            <div class="bg-red-50 text-red-600 p-3 rounded-xl mb-6 text-sm border border-red-100 flex items-center gap-2 justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                {{ session('error') }}
-            </div>
-        @endif
-
-        <div class="space-y-3">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Start Ordering</p>
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[#D7CCC8]/30 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#FFCCBC]/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2"></div>
+        
+        <!-- Content Card -->
+        <div class="relative z-10 w-full max-w-sm">
             
-            <a href="{{ url('/table/1') }}" class="group block bg-white border border-gray-200 px-4 py-4 rounded-xl hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center text-sm font-bold group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4h2v-4zM6 16H4m12 0v4h2v-4M6 16v4h2v-4M6 16H4v4h2v-4zm0-6h12a2 2 0 012 2v6H4v-6a2 2 0 012-2z"></path></svg>
-                    </div>
-                    <div class="text-left">
-                        <span class="block font-bold text-gray-800 group-hover:text-orange-600">Dine-In Order</span>
-                        <span class="text-xs text-gray-400">Scan Table QR Code</span>
-                    </div>
+            <div class="text-center mb-10 animate__animated animate__fadeInDown">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-[#3E2723] to-[#5D4037] shadow-xl shadow-[#3E2723]/30 mb-6">
+                    <span class="text-5xl">☕</span>
                 </div>
-                <svg class="w-5 h-5 text-gray-300 group-hover:text-orange-500 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </a>
-        </div>
+                <h1 class="text-4xl font-bold text-[#3E2723] mb-2 font-display">Cafe App</h1>
+                <p class="text-[#8D6E63] text-sm tracking-wide">YOUR DAILY DOSE OF HAPPINESS</p>
+            </div>
 
-        <div class="mt-10 border-t border-gray-100 pt-6">
-            <a href="{{ route('admin.orders.index') }}" class="text-xs text-gray-400 hover:text-orange-500 transition-colors flex items-center justify-center gap-1">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                Admin Dashboard
-            </a>
+            <!-- "Scan & Order" Card -->
+            <div class="bg-white/80 backdrop-blur-md rounded-[2rem] p-6 shadow-[0_8px_40px_rgba(62,39,35,0.08)] border border-white/50 animate__animated animate__fadeInUp animate__delay-1s">
+                
+                @if(session('error'))
+                    <div class="bg-red-50 text-red-500 p-3 rounded-xl mb-6 text-xs text-center border border-red-100">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                <div class="text-center mb-6">
+                    <h2 class="text-xl font-bold text-[#3E2723] mb-1">Dine In</h2>
+                    <p class="text-[#A1887F] text-xs">Scan the QR code on your table to view the menu.</p>
+                </div>
+
+                <a href="{{ url('/table/1') }}" class="group block w-full bg-[#3E2723] text-[#F9F5F0] py-4 rounded-xl text-center font-bold shadow-lg shadow-[#3E2723]/30 hover:shadow-xl hover:scale-[1.02] hover:bg-[#4E342E] transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <span class="relative flex items-center justify-center gap-2">
+                        Start Ordering
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                </a>
+
+                <div class="mt-8 pt-6 border-t border-[#D7CCC8]/30 text-center">
+                    <a href="{{ route('admin.orders.index') }}" class="text-[10px] font-bold tracking-widest text-[#A1887F] hover:text-[#5D4037] transition-colors uppercase">
+                        Staff Login
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
 

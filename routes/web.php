@@ -27,6 +27,7 @@ Route::name('customer.')->group(function () {
     Route::get('/menu', [MenuOrderController::class, 'index'])->name('menu');
     Route::post('/cart/add', [MenuOrderController::class, 'addToCart'])->name('cart.add');
     Route::get('/cart', [MenuOrderController::class, 'cart'])->name('cart');
+    Route::post('/cart/update', [MenuOrderController::class, 'updateCart'])->name('cart.update');
     Route::post('/cart/empty', [MenuOrderController::class, 'emptyCart'])->name('cart.empty');
     Route::post('/checkout', [MenuOrderController::class, 'checkout'])->name('checkout');
 });

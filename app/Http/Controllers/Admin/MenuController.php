@@ -18,6 +18,12 @@ class MenuController extends Controller
 
     public function create()
     {
+        // Auto-create Special Food category if it doesn't exist (Failsafe for user)
+        \App\Models\Category::firstOrCreate(
+            ['name' => 'Special Food'],
+            ['type' => 'food']
+        );
+
         $categories = \App\Models\Category::all();
         return view('admin.menus.create', compact('categories'));
     }

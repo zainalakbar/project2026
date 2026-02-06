@@ -16,7 +16,10 @@ class MenuOrderController extends Controller
 
         $categories = \App\Models\Category::with(['menus' => function($query) {
             $query->where('stock', '>', 0);
-        }])->get();
+        }])
+        ->orderByRaw("CASE WHEN name = 'Special Food' THEN 0 ELSE 1 END")
+        ->orderBy('name')
+        ->get();
 
         return view('customer.menu.index', compact('categories'));
     }
@@ -41,6 +44,7 @@ class MenuOrderController extends Controller
             $cart[$cartId]['quantity']++;
         } else {
             $cart[$cartId] = [
+                "cart_id" => $cartId,
                 "menu_id" => $menu->id, // Store real ID
                 "name" => $menu->name . ($variant ? ' (' . ucfirst($variant) . ')' : ''),
                 "quantity" => 1,
@@ -51,7 +55,46 @@ class MenuOrderController extends Controller
         }
 
         session()->put('cart', $cart);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Added to cart',
+                'cartCount' => count($cart)
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Added to cart');
+    }
+
+    public function updateCart(Request $request) 
+    {
+        $request->validate([
+            'cart_id' => 'required',
+            'action' => 'required|in:increase,decrease'
+        ]);
+
+        $cart = session()->get('cart', []);
+        $cartId = $request->cart_id;
+
+        if(isset($cart[$cartId])) {
+            if($request->action == 'increase') {
+                // Check stock (Optional: Add stock check here if needed)
+                $menu = \App\Models\Menu::find($cart[$cartId]['menu_id']);
+                if($menu && $cart[$cartId]['quantity'] < $menu->stock) {
+                     $cart[$cartId]['quantity']++;
+                }
+            } elseif($request->action == 'decrease') {
+                $cart[$cartId]['quantity']--;
+                
+                if($cart[$cartId]['quantity'] <= 0) {
+                    unset($cart[$cartId]);
+                }
+            }
+            session()->put('cart', $cart);
+        }
+
+        return redirect()->back()->with('success', 'Cart updated');
     }
 
     public function cart()
