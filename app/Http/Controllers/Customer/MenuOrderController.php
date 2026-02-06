@@ -51,6 +51,15 @@ class MenuOrderController extends Controller
         }
 
         session()->put('cart', $cart);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Added to cart!',
+                'cartCount' => count($cart)
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Added to cart');
     }
 
