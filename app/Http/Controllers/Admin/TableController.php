@@ -12,18 +12,20 @@ class TableController extends Controller
      */
     public function index()
     {
-        $tables = \App\Models\Table::all();
+        $tables = \App\Models\Table::orderBy('floor')->orderBy('table_number')->get();
         return view('admin.tables.index', compact('tables'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'table_number' => 'required|unique:tables,table_number'
+            'table_number' => 'required|unique:tables,table_number',
+            'floor' => 'required|string'
         ]);
 
         \App\Models\Table::create([
             'table_number' => $request->table_number,
+            'floor' => $request->floor,
             'status' => 'empty'
         ]);
 

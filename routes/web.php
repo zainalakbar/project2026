@@ -14,6 +14,7 @@ Route::get('/', function () {
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('menus', MenuController::class);
     Route::resource('tables', TableController::class);
+    Route::get('orders/check-new', [OrderController::class, 'checkNewOrders'])->name('orders.check_new');
     Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
 });
 
@@ -30,4 +31,5 @@ Route::name('customer.')->group(function () {
     Route::post('/cart/update', [MenuOrderController::class, 'updateCart'])->name('cart.update');
     Route::post('/cart/empty', [MenuOrderController::class, 'emptyCart'])->name('cart.empty');
     Route::post('/checkout', [MenuOrderController::class, 'checkout'])->name('checkout');
+    Route::get('/order/{id}/success', [MenuOrderController::class, 'success'])->name('order.success');
 });

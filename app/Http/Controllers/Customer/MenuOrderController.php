@@ -115,7 +115,8 @@ class MenuOrderController extends Controller
         if (!session('table_id')) { return redirect()->route('welcome'); }
         
         $request->validate([
-            'customer_name' => 'required|string|max:50'
+            'customer_name' => 'required|string|max:50',
+            'payment_method' => 'required|in:tunai,qris'
         ]);
 
         $cart = session()->get('cart', []);
@@ -132,8 +133,8 @@ class MenuOrderController extends Controller
             'table_id' => session('table_id'),
             'customer_name' => $request->customer_name,
             'total_price' => $total,
-            'payment_status' => 'pending', // Default to Pay Later / Cash
-            'payment_method' => 'cash' 
+            'payment_status' => 'pending', 
+            'payment_method' => $request->payment_method
         ]);
 
         foreach($cart as $id => $details) {
@@ -153,7 +154,16 @@ class MenuOrderController extends Controller
         }
 
         session()->forget('cart');
+        session()->save();
 
-        return redirect()->route('customer.menu')->with('success', 'Order placed! Please wait for your food.');
+        return redirect()->route('customer.order.success', $order->id)->with('success', 'Order placed! Please follow the payment instructions.');
+    }
+
+    public function success($id)
+    {
+        $order = \App\Models\Order::with('table')->findOrFail($id);
+        // Optional: specific security check if needed, e.g., session('table_id') == $order->table_id
+
+        return view('customer.orders.payment-instruction', compact('order'));
     }
 }

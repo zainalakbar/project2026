@@ -3,8 +3,8 @@
 @section('content')
 
 <!-- Search & Filter Tab -->
-<div class="mb-8 sticky top-[4.15rem] md:top-[4.5rem] z-40 transition-all duration-300">
-    <div class="flex items-center justify-between gap-4 bg-[#F9F5F0] -mx-5 px-5 md:mx-0 md:px-0 md:bg-transparent border-b border-[#D7CCC8]/20 md:border-none pt-2 pb-4 md:py-0">
+<div class="mb-8 sticky top-[4.25rem] md:top-[4.5rem] z-40 transition-all duration-300">
+    <div class="flex items-center justify-between gap-4 bg-[#F9F5F0]/95 backdrop-blur-sm -mx-5 px-5 md:mx-0 md:px-0 md:bg-transparent border-b border-[#D7CCC8]/20 md:border-none pt-2 pb-4 md:py-0">
         
         <!-- Category Scroll (Left Side) -->
         <div class="relative group flex-1 min-w-0 md:bg-[#F9F5F0] md:rounded-full md:px-2 md:shadow-sm md:border md:border-[#D7CCC8]/30">
@@ -13,8 +13,7 @@
                 @foreach($categories as $index => $category)
                     @if($category->menus->count() > 0)
                         <a href="#cat-{{ $category->id }}" 
-                           data-special="{{ $category->name === 'Special Food' ? 'true' : 'false' }}"
-                           class="category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center {{ $category->name === 'Special Food' ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md shadow-orange-500/30 border-none' : ($index == 0 ? 'active bg-[#3E2723] text-[#F9F5F0] shadow-md shadow-[#3E2723]/20' : 'bg-white text-[#A1887F] border border-[#D7CCC8]/50 hover:bg-[#EFEBE9] hover:text-[#5D4037]') }}"
+                           class="category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center {{ $index == 0 ? 'active bg-[#3E2723] text-[#F9F5F0] shadow-md shadow-[#3E2723]/20' : 'bg-white text-[#A1887F] border border-[#D7CCC8]/50 hover:bg-[#EFEBE9] hover:text-[#5D4037]' }}"
                            onclick="setActiveCategory(this)">
                             {{ $category->name }}
                         </a>
@@ -32,15 +31,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
-                @if(count(session('cart', [])) > 0)
-                    <span class="cart-badge absolute -top-2 -right-2 bg-[#D84315] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-[#3E2723] animate__animated">
-                        {{ count(session('cart')) }}
-                    </span>
-                @else
-                     <span class="cart-badge absolute -top-2 -right-2 bg-[#D84315] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-[#3E2723] animate__animated hidden">
-                        0
-                    </span>
-                @endif
+                <span class="cart-badge absolute -top-2 -right-2 bg-[#D84315] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-[#3E2723] animate__animated {{ count(session('cart', [])) > 0 ? '' : 'hidden' }}">
+                    {{ count(session('cart', [])) }}
+                </span>
             </div>
             <span>Your Cart</span>
         </a>
@@ -52,21 +45,11 @@
     function setActiveCategory(element) {
         document.querySelectorAll('.category-link').forEach(link => {
             // Reset to Inactive State
-            const isSpecial = link.getAttribute('data-special') === 'true';
-            if (isSpecial) {
-                link.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100/80";
-            } else {
-                link.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center bg-white text-[#A1887F] border border-[#D7CCC8]/50 hover:bg-[#EFEBE9] hover:text-[#5D4037]";
-            }
+            link.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center bg-white text-[#A1887F] border border-[#D7CCC8]/50 hover:bg-[#EFEBE9] hover:text-[#5D4037]";
         });
 
         // Set Clicked Element to Active State
-        const isTargetSpecial = element.getAttribute('data-special') === 'true';
-        if (isTargetSpecial) {
-            element.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center active bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md shadow-orange-500/30 border-none transform scale-105";
-        } else {
-            element.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center active bg-[#3E2723] text-[#F9F5F0] shadow-md shadow-[#3E2723]/20";
-        }
+        element.className = "category-link flex-shrink-0 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 snap-center active bg-[#3E2723] text-[#F9F5F0] shadow-md shadow-[#3E2723]/20";
     }
 
     async function addToCart(event) {

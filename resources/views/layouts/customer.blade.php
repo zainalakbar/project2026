@@ -24,7 +24,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         .glass {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95); /* Increased opacity for better separation */
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(62, 39, 35, 0.05);
@@ -133,12 +133,9 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ request()->routeIs('customer.cart') ? 'stroke-2' : '' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
-                    @if(count(session('cart', [])) > 0)
-                            <span class="cart-badge absolute -top-2 -right-2 bg-[#FF7043] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-white animate__animated animate__zoomIn">
-                                {{ count(session('cart')) }}
-                            </span>
-                        @endif
-                        <span class="cart-badge absolute -top-2 -right-2 bg-[#FF7043] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-white animate__animated animate__zoomIn hidden">0</span>
+                    <span class="cart-badge absolute -top-2 -right-2 bg-[#FF7043] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold border-2 border-white animate__animated animate__zoomIn {{ count(session('cart', [])) > 0 ? '' : 'hidden' }}">
+                        {{ count(session('cart', [])) }}
+                    </span>
                 </div>
                 <span class="text-xs font-semibold {{ request()->routeIs('customer.cart') ? 'block' : 'hidden md:block' }}">Cart</span>
             </a>

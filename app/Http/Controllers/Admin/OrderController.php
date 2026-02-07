@@ -23,11 +23,37 @@ class OrderController extends Controller
     {
         $order = \App\Models\Order::findOrFail($id);
         
-        // Update payment status or order status to 'paid' / 'completed'
-        if ($request->has('payment_status')) {
-            $order->update(['payment_status' => $request->payment_status]);
-        }
+        $request->validate([
+            'payment_status' => 'required|in:pending,paid,cancelled'
+        ]);
 
-        return back()->with('success', 'Order status updated');
+        $order->update(['payment_status' => $request->payment_status]);
+
+        return back()->with('success', "Order #{$order->id} status updated to " . ucfirst($request->payment_status));
+    }
+
+    public function checkNewOrders(Request $request)
+    {
+        $lastId = $request->input('last_id', 0);
+        
+        // Get new orders since last_id
+        $newOrders = \App\Models\Order::with('table')
+            ->where('id', '>', $lastId)
+            ->latest()
+            ->get();
+            
+        $html = '';
+        foreach ($newOrders as $order) {
+            $html .= view('admin.orders.partials.row', compact('order'))->render();
+        }
+        
+        // Get total pending count
+        $pendingCount = \App\Models\Order::where('payment_status', 'pending')->count();
+        
+        return response()->json([
+            'html' => $html,
+            'last_id' => $newOrders->first()->id ?? $lastId,
+            'pending_count' => $pendingCount
+        ]);
     }
 }

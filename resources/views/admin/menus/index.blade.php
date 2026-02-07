@@ -8,7 +8,7 @@
 </div>
 
 <div class="bg-white rounded shadow overflow-x-auto">
-    <table class="w-full text-left border-collapse">
+    <table class="w-full text-left border-collapse min-w-[600px]">
         <thead class="bg-gray-100">
             <tr>
                 <th class="p-3 border-b">Image</th>
