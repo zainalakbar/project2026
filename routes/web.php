@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\TableController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -16,6 +17,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('tables', TableController::class);
     Route::get('orders/check-new', [OrderController::class, 'checkNewOrders'])->name('orders.check_new');
     Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index'); // Added this line
 });
 
 use App\Http\Controllers\Customer\TableSessionController;

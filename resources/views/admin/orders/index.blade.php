@@ -13,6 +13,7 @@
                 <th class="p-3 border-b">Nama Pelanggan</th>
                 <th class="p-3 border-b">Total Harga</th>
                 <th class="p-3 border-b">Metode</th>
+                <th class="p-3 border-b">Tipe</th>
                 <th class="p-3 border-b">Status</th>
                 <th class="p-3 border-b">Waktu</th>
                 <th class="p-3 border-b">Aksi</th>

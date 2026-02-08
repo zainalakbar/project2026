@@ -11,7 +11,14 @@
     <div class="bg-white p-6 rounded shadow mb-6">
         <div class="flex justify-between items-start border-b pb-4 mb-4">
             <div>
-                <h2 class="text-xl font-bold">Table {{ $order->table->table_number }}</h2>
+                <h2 class="text-xl font-bold flex items-center gap-2">
+                    Table {{ $order->table->table_number }}
+                    @if($order->order_type == 'take_away')
+                        <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2 py-1 rounded-full border border-orange-200">Take Away</span>
+                    @else
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded-full border border-purple-200">Dine In</span>
+                    @endif
+                </h2>
                 <p class="text-gray-600">Customer: {{ $order->customer_name }}</p>
             </div>
             <div class="text-right">

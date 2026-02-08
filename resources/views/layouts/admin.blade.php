@@ -46,6 +46,12 @@
                 </svg>
                 Kelola Menu
             </a>
+            <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-3 p-3 rounded hover:bg-gray-700 {{ request()->routeIs('admin.reports.index') ? 'bg-gray-700' : '' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3V1.5a.75.75 0 00-1.5 0V3m0 0A2.25 2.25 0 00.75 5.25v1.5c0 .621.504 1.125 1.125 1.125m1.5-4.875v1.5a.75.75 0 01-1.5 0V3m16.5 4.875v1.5c0 .621.504 1.125 1.125 1.125M19.5 3v1.5a.75.75 0 001.5 0V3m0 0A2.25 2.25 0 0018.75.75H5.25A2.25 2.25 0 003 3v13.5A2.25 2.25 0 005.25 18.75h1.5M7.5 10.5h6m-6 3h6m-6 3h6m3-6a2.25 2.25 0 012.25 2.25V18m0-4.5a2.25 2.25 0 01-2.25 2.25m2.250-4.5V3m0 10.5V18m0 0h1.5a2.25 2.25 0 002.25-2.25v-1.5a2.25 2.25 0 00-2.25-2.25H19.5" />
+                </svg>
+                Laporan Penjualan
+            </a>
         </nav>
         <div class="p-4 bg-gray-900 text-xs text-gray-400 text-center">
             DI HATI MOE - Sistem Kasir v1.0

@@ -73,6 +73,35 @@
 
                 <form action="{{ route('customer.checkout') }}" method="POST">
                     @csrf
+                    
+                    <!-- Order Type Selection -->
+                    <div class="mb-6">
+                        <label class="block text-[10px] font-bold tracking-widest text-[#A1887F] uppercase mb-3">Tipe Pesanan</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="order_type" value="dine_in" class="peer sr-only" checked>
+                                <div class="p-4 rounded-xl border border-[#D7CCC8]/50 bg-white hover:bg-[#F9F5F0] peer-checked:border-[#D84315] peer-checked:bg-[#FFF3E0] peer-checked:ring-1 peer-checked:ring-[#D84315] transition-all flex flex-col items-center gap-2 text-center group h-full">
+                                    <span class="text-2xl group-hover:scale-110 transition-transform">🍽️</span>
+                                    <span class="text-sm font-bold text-[#5D4037] peer-checked:text-[#D84315]">Makan di Sini</span>
+                                </div>
+                                <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 text-[#D84315] transition-opacity">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </label>
+                            
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="order_type" value="take_away" class="peer sr-only">
+                                <div class="p-4 rounded-xl border border-[#D7CCC8]/50 bg-white hover:bg-[#F9F5F0] peer-checked:border-[#D84315] peer-checked:bg-[#FFF3E0] peer-checked:ring-1 peer-checked:ring-[#D84315] transition-all flex flex-col items-center gap-2 text-center group h-full">
+                                    <span class="text-2xl group-hover:scale-110 transition-transform">🥡</span>
+                                    <span class="text-sm font-bold text-[#5D4037] peer-checked:text-[#D84315]">Bawa Pulang</span>
+                                </div>
+                                <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 text-[#D84315] transition-opacity">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="mb-6">
                         <label class="block text-[10px] font-bold tracking-widest text-[#A1887F] uppercase mb-2">Your Name</label>
                         <input type="text" name="customer_name" class="w-full border border-[#D7CCC8]/50 bg-white p-4 rounded-xl focus:border-[#D84315] focus:ring-2 focus:ring-[#FFCCBC]/50 outline-none transition-all text-[#3E2723] placeholder-[#BCAAA4]" placeholder="e.g. John Doe" required>

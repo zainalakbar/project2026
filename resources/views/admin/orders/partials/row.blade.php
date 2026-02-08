@@ -11,6 +11,13 @@
         @endif
     </td>
     <td class="p-3">
+        @if($order->order_type == 'take_away')
+            <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-orange-200">Take Away</span>
+        @else
+            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-purple-200">Dine In</span>
+        @endif
+    </td>
+    <td class="p-3">
         @if($order->payment_status == 'paid')
             <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-green-200">Selesai / Lunas</span>
         @elseif($order->payment_status == 'cancelled')
